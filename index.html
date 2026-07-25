@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QA Dashboard para gerenciamento de bugs do projeto BarberAcess.">
+  <title>QA Dashboard – BarberAcess Test Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="qa.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <div>
+        <span class="topo-etiqueta">Test Management • Versão 1.0</span>
+        <h1>🐞 QA Dashboard</h1>
+        <p>BarberAcess Test Management</p>
+      </div>
+      <button id="alternar-tema" class="botao-icone" type="button" aria-label="Alternar tema">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="dashboard" aria-label="Resumo dos bugs">
+      <article class="card-indicador"><span class="card-icone">🐞</span><div><p>Total de bugs</p><strong id="total-bugs">0</strong></div></article>
+      <article class="card-indicador"><span class="card-icone">🔴</span><div><p>Abertos</p><strong id="total-abertos">0</strong></div></article>
+      <article class="card-indicador"><span class="card-icone">🟠</span><div><p>Em análise</p><strong id="total-analise">0</strong></div></article>
+      <article class="card-indicador"><span class="card-icone">🟡</span><div><p>Corrigidos</p><strong id="total-corrigidos">0</strong></div></article>
+      <article class="card-indicador"><span class="card-icone">🔵</span><div><p>Regressão</p><strong id="total-regressao">0</strong></div></article>
+      <article class="card-indicador"><span class="card-icone">🟢</span><div><p>Fechados</p><strong id="total-fechados">0</strong></div></article>
+    </section>
+
+    <section class="barra-acoes" aria-label="Filtros e ações">
+      <div class="campo-pesquisa">
+        <label class="sr-only" for="pesquisa">Pesquisar bug</label>
+        <input id="pesquisa" type="search" placeholder="Pesquisar por ID, título, módulo ou responsável">
+      </div>
+      <div class="filtros">
+        <select id="filtro-status" aria-label="Filtrar por status"><option value="">Todos os status</option></select>
+        <select id="filtro-prioridade" aria-label="Filtrar por prioridade"><option value="">Todas as prioridades</option></select>
+        <select id="filtro-severidade" aria-label="Filtrar por severidade"><option value="">Todas as severidades</option></select>
+        <select id="filtro-modulo" aria-label="Filtrar por módulo"><option value="">Todos os módulos</option></select>
+      </div>
+      <button id="abrir-modal-bug" class="botao-principal" type="button">+ Registrar bug</button>
+    </section>
+
+    <section class="secao-lista">
+      <div class="secao-cabecalho">
+        <div><span class="secao-etiqueta">Relatórios cadastrados</span><h2>Lista de bugs</h2></div>
+        <span id="contador-resultados" class="contador-resultados">0 resultados</span>
+      </div>
+      <div id="lista-bugs" class="lista-bugs"></div>
+      <div id="estado-vazio" class="estado-vazio"><span>🧪</span><h3>Nenhum bug encontrado</h3><p>Registre um novo bug ou altere os filtros da pesquisa.</p></div>
+    </section>
+  </main>
+
+  <div id="modal-bug" class="modal" aria-hidden="true">
+    <div class="modal-fundo" data-fechar-modal="bug"></div>
+    <section class="modal-conteudo modal-grande" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-bug">
+      <header class="modal-cabecalho">
+        <div><span class="modal-etiqueta" id="etiqueta-modal-bug">Novo registro</span><h2 id="titulo-modal-bug">Registrar bug</h2></div>
+        <button class="botao-fechar" type="button" data-fechar-modal="bug" aria-label="Fechar">×</button>
+      </header>
+      <form id="form-bug">
+        <input id="bug-id-edicao" type="hidden">
+        <div class="grade-formulario">
+          <div class="campo campo-completo"><label for="titulo">Título do bug</label><input id="titulo" type="text" required maxlength="120" placeholder="Ex.: Horário continua bloqueado após cancelamento"></div>
+          <div class="campo"><label for="modulo">Módulo</label><select id="modulo" required></select></div>
+          <div class="campo"><label for="responsavel">Responsável</label><input id="responsavel" type="text" required value="Léia Mendes"></div>
+          <div class="campo campo-completo"><label for="descricao">Descrição</label><textarea id="descricao" rows="3" required></textarea></div>
+          <div class="campo campo-completo"><label for="passos">Passos para reproduzir</label><textarea id="passos" rows="5" required placeholder="1. Acesse a página...&#10;2. Selecione...&#10;3. Clique..."></textarea></div>
+          <div class="campo campo-completo"><label for="resultado-esperado">Resultado esperado</label><textarea id="resultado-esperado" rows="3" required></textarea></div>
+          <div class="campo campo-completo"><label for="resultado-atual">Resultado atual</label><textarea id="resultado-atual" rows="3" required></textarea></div>
+          <div class="campo"><label for="prioridade">Prioridade</label><select id="prioridade" required></select></div>
+          <div class="campo"><label for="severidade">Severidade</label><select id="severidade" required></select></div>
+          <div class="campo"><label for="status">Status</label><select id="status" required></select></div>
+          <div class="campo"><label for="data-registro">Data</label><input id="data-registro" type="date" required></div>
+          <div class="campo"><label for="ambiente">Ambiente</label><input id="ambiente" type="text" value="Web"></div>
+          <div class="campo"><label for="versao">Versão</label><input id="versao" type="text" value="BarberAcess V1.0"></div>
+          <div class="campo campo-completo"><label for="evidencia">Evidência</label><input id="evidencia" type="text" placeholder="Ex.: evidencias/BUG-001.png ou link"></div>
+          <div class="campo campo-completo"><label for="correcao">Correção aplicada</label><textarea id="correcao" rows="3"></textarea></div>
+          <div class="campo campo-completo"><label for="regressao">Teste de regressão</label><textarea id="regressao" rows="3"></textarea></div>
+          <div class="campo campo-completo"><label for="observacoes">Observações</label><textarea id="observacoes" rows="3"></textarea></div>
+        </div>
+        <footer class="acoes-formulario"><button class="botao-secundario" type="button" data-fechar-modal="bug">Cancelar</button><button class="botao-principal" type="submit">Salvar bug</button></footer>
+      </form>
+    </section>
+  </div>
+
+  <div id="modal-detalhes" class="modal" aria-hidden="true">
+    <div class="modal-fundo" data-fechar-modal="detalhes"></div>
+    <section class="modal-conteudo modal-grande" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-detalhes">
+      <header class="modal-cabecalho">
+        <div><span id="detalhe-id" class="modal-etiqueta">BUG-000</span><h2 id="titulo-modal-detalhes">Detalhes do bug</h2></div>
+        <button class="botao-fechar" type="button" data-fechar-modal="detalhes" aria-label="Fechar">×</button>
+      </header>
+      <div id="conteudo-detalhes" class="conteudo-detalhes"></div>
+      <footer class="acoes-formulario acoes-detalhes"><button id="copiar-markdown" class="botao-secundario" type="button">📋 Copiar Markdown</button><button id="imprimir-bug" class="botao-secundario" type="button">🖨️ Imprimir</button><button class="botao-principal" type="button" data-fechar-modal="detalhes">Fechar</button></footer>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="qa.js"></script>
+</body>
+</html>
